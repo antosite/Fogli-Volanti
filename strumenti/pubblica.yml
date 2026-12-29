@@ -1,0 +1,80 @@
+# Fogli Volanti — pubblicazione automatica
+#  • a ogni modifica del repository
+#  • ogni ora (legge Notion e ripubblica solo se qualcosa è cambiato)
+#  • quando vuoi: Actions → Pubblica Fogli Volanti → Run workflow
+# In GitHub: Settings → Pages → Source: "GitHub Actions".
+# Per Notion: Settings → Secrets and variables → Actions → NOTION_TOKEN e NOTION_PAGE.
+name: Pubblica Fogli Volanti
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_PAGE: ${{ secrets.NOTION_PAGE }}
+      NODE_PATH: ${{ github.workspace }}/../strumenti-npm/node_modules
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Prepara lo strumento per le immagini
+        continue-on-error: true
+        run: npm install --prefix "${{ github.workspace }}/../strumenti-npm" sharp@0.34 --no-audit --no-fund --loglevel=error
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Leggi i contenuti da Notion
+        id: notion
+        env:
+          SITO_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          node strumenti/notion.js
+          git add -A -- contenuti $( [ -d archivio ] && echo archivio )
+          if git diff --cached --quiet; then
+            echo "cambiato=no" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "Fogli Volanti"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "Aggiornamento da Notion"
+            git pull -q --rebase origin main
+            git push -q origin HEAD:main
+            echo "cambiato=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Genera indice e pagine per i social
+        if: github.event_name != 'schedule' || steps.notion.outputs.cambiato == 'si'
+        env:
+          SITO_URL: ${{ steps.pages.outputs.base_url }}
+        run: node strumenti/genera-indice.js --pubblica
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.notion.outputs.cambiato == 'si'
+        with:
+          path: .
+
+      - id: deploy
+        if: github.event_name != 'schedule' || steps.notion.outputs.cambiato == 'si'
+        uses: actions/deploy-pages@v4

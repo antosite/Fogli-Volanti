@@ -1,18 +1,53 @@
 {
-  "generato": "2026-11-07T22:33:26.391Z",
+  "generato": "2026-12-29T09:52:06.599Z",
+  "sito": {
+    "titolo": "Fogli Volanti",
+    "sottotitolo": "appunti, video e pensieri sparsi",
+    "logo": "assets/logo-fogli-volanti.png",
+    "firma": "assets/logo-anto.png",
+    "icona": "assets/icone/favicon-64.png",
+    "autore": "Anto",
+    "descrizione": "Fogli Volanti di Anto: appunti, video e pensieri sparsi, raccolti in fascicoli.",
+    "intro": "Qui raccolgo i fogli che mi volano intorno: appunti, video, episodi del podcast e idee che non voglio perdere. Apri un fascicolo e sfoglia.",
+    "ultimiFogli": 6,
+    "piede": "© 2026 Anto · Fogli Volanti",
+    "social": [
+      {
+        "nome": "YouTube",
+        "url": "https://www.youtube.com/@filmdbyanto"
+      },
+      {
+        "nome": "Instagram",
+        "url": "https://www.instagram.com/foglivolanti.anto"
+      }
+    ]
+  },
   "sciolti": [
     {
-      "slug": "benvenuto",
-      "titolo": "Benvenuto tra i Fogli Volanti",
-      "data": "2026-11-07",
-      "estratto": "Questo è un foglio sparso: sta direttamente sulla scrivania, fuori dai fascicoli. I fogli dentro le cartelle si possono sfogliare: aprine uno e usa le frecce ← → della tastiera, i…",
+      "slug": "ia-e-non-solo",
+      "titolo": "IA e non solo...",
+      "data": "2026-11-08",
+      "estratto": "Passare da ignorare l'IA a trovarla utile ma non essenziale. Se vedo un altro video su come Claude può montare i video da solo... Impazzisco!",
       "copertina": null,
       "tag": [
-        "benvenuto"
+        "idee sparse"
       ],
       "ordine": null,
       "minuti": 1,
-      "file": "cartelle/benvenuto.md"
+      "file": "cartelle/ia-e-non-solo.md"
+    },
+    {
+      "slug": "idee-sparse",
+      "titolo": "Idee sparse",
+      "data": "2026-11-08",
+      "estratto": "Una lista che si allunga sempre, e va bene così. - Parlare di Ted Lasso, ma bene bene e non a caso - Episodio del podcast con un ospite - Inserire il logo \"anto\" - Fan Apple?…",
+      "copertina": null,
+      "tag": [
+        "idee"
+      ],
+      "ordine": null,
+      "minuti": 1,
+      "file": "cartelle/idee-sparse.md"
     }
   ],
   "cartelle": [
@@ -49,7 +84,7 @@
           "slug": "come-monto-un-video",
           "titolo": "Come monto un video, dall'inizio alla fine",
           "data": "2026-11-02",
-          "estratto": "Il montaggio è la parte che preferisco: è lì che il video prende davvero forma. Prima di tutto guardo tutto il girato e segno i momenti buoni. Non taglio ancora niente. metto in…",
+          "estratto": "Il montaggio è la parte che preferisco: è lì che il video prende davvero forma. Prima di tutto guardo tutto il girato e segno i momenti buoni. Non taglio ancora niente. - metto in…",
           "copertina": {
             "tipo": "immagine",
             "src": "immagini/scrivania.svg"
@@ -93,16 +128,20 @@
       "fogli": [
         {
           "slug": "episodio-02",
-          "titolo": "Episodio 2 — Il tempo per creare",
-          "data": "2026-10-26",
-          "estratto": "Come trovare il tempo per i progetti personali quando la giornata è già piena. Poco ma spesso batte tanto ma raramente. Ascolta l'episodio e scrivimi cosa ne pensi.",
+          "titolo": "Episodio 2 — Molto produttivi, molto soli. Il mio rapporto con l'IA",
+          "data": "2026-11-04",
+          "estratto": "In questa puntata di Fogli Volanti, forse un po' provocante, parlo di intelligenza artificiale, ma non dal punto di vista tecnico. Racconto com'è cambiato il mio rapporto con…",
           "copertina": {
             "tipo": "immagine",
-            "src": "immagini/microfono.svg"
+            "src": "immagini/podcast/Thumb_2.png"
           },
           "tag": [
             "podcast",
-            "episodio"
+            "episodio",
+            "IA",
+            "riflessioni",
+            "produttività",
+            "solitudine"
           ],
           "ordine": null,
           "minuti": 1,
@@ -110,21 +149,42 @@
         },
         {
           "slug": "episodio-01",
-          "titolo": "Episodio 1 — Un libro e la tecnologia moderna",
-          "data": "2026-10-05",
-          "estratto": "Il primo episodio di Fogli Volanti, tra le pagine di un libro e lo schermo del telefono.",
+          "titolo": "Episodio 1 — Nostalgia di una vita non vissuta",
+          "data": "2026-10-30",
+          "estratto": "Il primo episodio di Fogli Volanti, tutto parte da un libro di Matteo Bussola",
           "copertina": {
             "tipo": "immagine",
-            "src": "immagini/microfono.svg"
+            "src": "immagini/podcast/Thumb_1.png"
           },
           "tag": [
             "podcast",
             "episodio",
-            "libri"
+            "libro",
+            "tecnologia",
+            "valore"
           ],
           "ordine": null,
           "minuti": 1,
           "file": "cartelle/podcast/episodio-01.md"
+        },
+        {
+          "slug": "episodio-trailer",
+          "titolo": "Episodio Trailer - Perché Fogli Volanti?",
+          "data": "2026-10-27",
+          "estratto": "Questa è l'introduzione a Fogli Volanti, un video-podcast il cui nome rappresenta quello che ho in mente in questo periodo, pensieri e idee, tutte alla rinfusa ma che in qualche…",
+          "copertina": {
+            "tipo": "immagine",
+            "src": "immagini/podcast/Thumb_Trailer.png"
+          },
+          "tag": [
+            "podcast",
+            "episodio",
+            "trailer",
+            "fogli volanti"
+          ],
+          "ordine": null,
+          "minuti": 1,
+          "file": "cartelle/podcast/episodio-trailer.md"
         }
       ],
       "cartelle": []
@@ -155,19 +215,6 @@
           "ordine": 1,
           "minuti": 1,
           "file": "cartelle/appunti/come-si-scrive-un-foglio.md"
-        },
-        {
-          "slug": "idee-sparse",
-          "titolo": "Idee sparse per i prossimi mesi",
-          "data": "2026-10-22",
-          "estratto": "Una lista che si allunga sempre, e va bene così. Una serie breve sul montaggio col telefono Episodio del podcast con un ospite Rifare la grafica delle copertine Raccogliere le…",
-          "copertina": null,
-          "tag": [
-            "idee"
-          ],
-          "ordine": null,
-          "minuti": 1,
-          "file": "cartelle/appunti/idee-sparse.md"
         }
       ],
       "cartelle": [
@@ -182,17 +229,20 @@
           "ordine": null,
           "fogli": [
             {
-              "slug": "un-libro-sul-tempo",
-              "titolo": "Un libro sul tempo",
-              "data": "2026-09-14",
-              "estratto": "Questo foglio sta in una sottocartella (Appunti → Letture). Le cartelle possono stare una dentro l'altra quanto vuoi. Il tempo non si trova, si prende. Appunti sparsi della…",
-              "copertina": null,
+              "slug": "un-buon-posto-in-cui-fermarsi",
+              "titolo": "Un buon posto in cui fermarsi",
+              "data": "2026-08-02",
+              "estratto": "Da quando ho iniziato, ho letto più libri di quanto mi aspettassi, sfiorando la decina in un anno (so che per molti è pochissimo, ma per me è un passo avanti non da poco) e, tra…",
+              "copertina": {
+                "tipo": "immagine",
+                "src": "immagini/libri/libro-1.jpg"
+              },
               "tag": [
                 "libri"
               ],
               "ordine": null,
-              "minuti": 1,
-              "file": "cartelle/appunti/letture/un-libro-sul-tempo.md"
+              "minuti": 2,
+              "file": "cartelle/appunti/letture/un-buon-posto-in-cui-fermarsi.md"
             }
           ],
           "cartelle": []
@@ -205,10 +255,10 @@
       "slug": "chi-sono",
       "titolo": "Chi sono",
       "data": null,
-      "estratto": "Ciao, sono Anto. Questa pagina è un esempio: le pagine stanno in contenuti/pagine/, appaiono nel menu in alto e appese in bacheca sulla scrivania. Scrivi qui chi sei e di cosa…",
+      "estratto": "Ciao, mi chiamo Antonio ma preferisco farmi chiamare semplicemente Anto. Fogli Volanti è una idea che ho da tanto tempo ma che è venuta fuori da pochissimo tempo. Per prima cosa…",
       "copertina": {
         "tipo": "immagine",
-        "src": "immagini/quaderno.svg"
+        "src": "immagini/profilo.JPG"
       },
       "tag": [],
       "ordine": 1,
@@ -220,7 +270,7 @@
       "slug": "ascolta",
       "titolo": "Ascolta il podcast",
       "data": null,
-      "estratto": "Fogli Volanti è il podcast in cui parlo un po' di tutto, senza una cadenza fissa. Esce in versione audio e in versione video. YouTube (versione video): @filmdbyanto Apple…",
+      "estratto": "Fogli Volanti è il podcast in cui parlo un po' di tutto, senza una cadenza fissa. Esce in versione audio e in versione video (rigorosamente in 4:3). - YouTube (versione video):…",
       "copertina": null,
       "tag": [],
       "ordine": 2,
@@ -232,7 +282,7 @@
       "slug": "contatti",
       "titolo": "Contatti",
       "data": null,
-      "estratto": "Per collaborazioni, idee o anche solo un saluto: Email: scrivi qui il tuo indirizzo YouTube: @filmdbyanto Instagram: @filmdbyanto",
+      "estratto": "Per collaborazioni, idee o anche solo un saluto: - Commenta su YouTube: @filmdbyanto - Scrivimi su Instagram: @foglivolanti.anto",
       "copertina": null,
       "tag": [],
       "ordine": 3,

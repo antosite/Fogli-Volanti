@@ -12,6 +12,7 @@
   "use strict";
 
   const BASE = "contenuti/";
+  const ICONA_CONDIVIDI = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const $app = document.getElementById("app");
   const cacheMd = new Map();
   let SITO = {}, INDICE = null;
@@ -173,6 +174,7 @@
           <header class="cartella-testa">
             <h1>${esc(c.titolo)}</h1>
             ${c.descrizione ? `<p class="cartella-desc">${esc(c.descrizione)}</p>` : ""}
+            <button type="button" class="condividi su-cartella" data-condividi="c/${c.percorso}" data-titolo="${esc(c.titolo)}" data-testo="${esc(c.descrizione || "")}">${ICONA_CONDIVIDI}Condividi il fascicolo</button>
             ${c.testo ? `<div class="cartella-testo prosa">${FVMarkdown.parse(c.testo, { base: BASE })}</div>` : ""}
           </header>
           ${c.cartelle.length ? `<div class="griglia-fascicoli dentro">${c.cartelle.map((x) => cartellaHtml(x, true)).join("")}</div>` : ""}
@@ -197,6 +199,7 @@
           ${f.data ? `<time datetime="${esc(f.data)}">${dataIt(f.data)}</time>` : ""}
           ${tipo !== "pagina" ? `<span>${f.minuti} min di lettura</span>` : ""}
           ${f.tag.map((t) => `<a class="tag" href="#/cerca/${encodeURIComponent(t)}">#${esc(t)}</a>`).join("")}
+          <button type="button" class="condividi" data-condividi="${tipo === "pagina" ? `p/${f.slug}` : `f/${percorso ? percorso + "/" : ""}${f.slug}`}" data-titolo="${esc(f.titolo)}" data-testo="${esc(f.estratto || "")}">${ICONA_CONDIVIDI}Condividi</button>
         </div>
       </header>
       <div class="prosa"><p class="caricamento">Sto prendendo il foglio dal fascicolo…</p></div>
@@ -292,6 +295,7 @@
     const r = resto.filter(Boolean).join("/");
     if (tipo !== "f" && tipo !== "p") stato = { vista: tipo || "home" };
     document.body.dataset.vista = tipo || "home";
+    if (tipo) { const ins = document.querySelector(".installa"); if (ins) ins.remove(); }
     switch (tipo) {
       case "": case undefined: return vistaScrivania();
       case "c": return vistaCartella(r);
@@ -345,6 +349,77 @@
     if (q) vai("/cerca/" + encodeURIComponent(q));
   });
 
+  /* ---------------- condivisione ---------------- */
+  // L'indirizzo condiviso punta alla pagina "vetrina" del foglio (f/…/), che i social sanno leggere:
+  // mostra titolo, estratto e immagine e porta subito al foglio sul sito.
+  function radiceSito() {
+    if (SITO.indirizzo) return SITO.indirizzo.replace(/\/?$/, "/");
+    return location.href.split("#")[0].split("?")[0].replace(/index\.html$/, "");
+  }
+  function avviso(testo) {
+    const el = document.getElementById("avviso");
+    el.textContent = testo;
+    el.classList.add("visibile");
+    clearTimeout(avviso.t);
+    avviso.t = setTimeout(() => el.classList.remove("visibile"), 2600);
+  }
+  async function condividi(btn) {
+    const url = radiceSito() + btn.dataset.condividi.replace(/\/?$/, "/");
+    const dati = { title: btn.dataset.titolo, text: btn.dataset.testo, url };
+    if (navigator.share) {
+      try { await navigator.share(dati); } catch (e) { /* condivisione annullata */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      avviso("Link copiato: incollalo dove vuoi condividerlo");
+    } catch {
+      prompt("Copia il link del foglio:", url);
+    }
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-condividi]");
+    if (b) { e.preventDefault(); condividi(b); }
+  });
+
+  /* ---------------- web app (iOS e Android) ---------------- */
+  const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+  let richiestaInstallazione = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    richiestaInstallazione = e;
+    mostraInstalla();
+  });
+  function mostraInstalla() {
+    if (standalone()) return;
+    if (!/^#?\/?$/.test(location.hash)) return; // solo sulla scrivania
+    try { if (localStorage.getItem("fv-installa-no")) return; } catch {}
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (!richiestaInstallazione && !ios) return;
+    if (document.querySelector(".installa")) return;
+    const box = document.createElement("div");
+    box.className = "installa";
+    box.innerHTML = richiestaInstallazione
+      ? `<span><strong>Tieni i Fogli Volanti a portata di mano</strong>Installa l'app sul telefono.</span><button type="button" class="installa-si">Installa</button><button type="button" class="installa-no" aria-label="Chiudi">×</button>`
+      : `<span><strong>Aggiungila alla schermata Home</strong>Tocca ${ICONA_CONDIVIDI} <em>Condividi</em> e poi <em>Aggiungi alla schermata Home</em>.</span><button type="button" class="installa-no" aria-label="Chiudi">×</button>`;
+    document.body.appendChild(box);
+    requestAnimationFrame(() => box.classList.add("visibile"));
+    box.querySelector(".installa-no").onclick = () => {
+      try { localStorage.setItem("fv-installa-no", "1"); } catch {}
+      box.remove();
+    };
+    const si = box.querySelector(".installa-si");
+    if (si) si.onclick = async () => {
+      box.remove();
+      richiestaInstallazione.prompt();
+      richiestaInstallazione = null;
+    };
+  }
+  if (standalone()) document.documentElement.classList.add("app-installata");
+
   /* ---------------- avvio ---------------- */
   async function avvio() {
     try {
@@ -352,7 +427,7 @@
         fetch(BASE + "sito.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
         fetch(BASE + "indice.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(); return r.json(); }),
       ]);
-      SITO = s; INDICE = i;
+      SITO = { ...s, ...(i.sito || {}) }; INDICE = i;
     } catch (e) {
       $app.innerHTML = `<div class="errore-box"><div class="foglio piccolo"><h1>Il vento ha portato via l'indice</h1>
         <p>Non riesco a leggere <code>contenuti/indice.json</code>.</p>
@@ -363,6 +438,7 @@
     testata();
     window.addEventListener("hashchange", router);
     router();
+    setTimeout(mostraInstalla, 4000);
   }
   avvio();
 })();

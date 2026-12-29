@@ -2,6 +2,72 @@
 
 Un sito statico in cui ogni articolo è un **foglio** (un file `.md`), le categorie sono **fascicoli** (cartelle) e le pagine fisse (Chi sono, Contatti…) sono **appunti appesi in bacheca**. Nessun database, nessun pannello: scrivi file di testo e li carichi.
 
+## Notion: scrivere i fogli da Notion
+
+Il sito può prendere tutti i contenuti da Notion. Ogni ora (o quando vuoi tu) l'automazione su GitHub legge Notion, scarica testi e immagini e ripubblica il sito, con la stessa grafica.
+
+### Collegarlo (una volta sola)
+
+1. **Pagina Notion.** Crea in Notion una pagina vuota chiamata *Fogli Volanti*.
+2. **Connessione (chiave d'accesso).** Apri il portale sviluppatori di Notion: https://www.notion.so/developers/connections (serve essere proprietario del workspace, cosa che sul tuo account personale sei già). Nella colonna a sinistra, sezione *Build*, scegli **Internal connections** → **Create a new connection**. Nome: *Sito Fogli Volanti*; workspace: il tuo → crea. Copia il **token** che Notion ti mostra (inizia con `ntn_`) e tienilo da parte: è una password, non condividerlo.
+   Se Notion ti mostra ancora la vecchia pagina "Integrations", il percorso è *New integration* → tipo *Internal* → copia l'*Internal Integration Secret*: è la stessa cosa.
+3. **Collega la pagina.** Apri la pagina *Fogli Volanti* → menu **•••** in alto a destra → **Connections / Connessioni** → **+ Add connection** → cerca *Sito Fogli Volanti* → conferma. Senza questo passaggio la connessione non vede la pagina.
+4. **Link della pagina.** Sempre dal menu **•••** → **Copy link / Copia link**.
+5. **Segreti su GitHub.** Nel repository: *Settings → Secrets and variables → Actions → New repository secret*. Creane due:
+   - Nome `NOTION_TOKEN`, valore: il codice copiato al punto 2
+   - Nome `NOTION_PAGE`, valore: il link copiato al punto 4
+6. **Primo avvio.** *Actions → Pubblica Fogli Volanti → Run workflow*. Al primo giro l'automazione:
+   - crea nella pagina Notion le tabelle **Fascicoli**, **Fogli**, **Pagine** e **Impostazioni**, con due riquadri di istruzioni in cima;
+   - **importa** in Notion tutti i fogli .md, le pagine e le impostazioni che c'erano sul sito (immagini comprese);
+   - sposta i vecchi .md nella cartella `archivio/` (il sito non li legge più, restano come copia di sicurezza).
+
+### Usarlo
+
+- **Nuovo foglio:** nella tabella *Fogli* → *New / Nuovo*. Si apre una pagina: scrivi il testo come in qualsiasi pagina Notion. Compila le colonne:
+  - **Stato** → *Pubblicato* (con *Bozza* o vuoto non esce sul sito)
+  - **Fascicolo** → la categoria (vuoto = foglio sparso sulla scrivania)
+  - **Data**, **Tag**, **Estratto** (il testo dell'anteprima e della condivisione), **Copertina** (immagine dell'anteprima; se manca usa la copertina della pagina Notion, la prima immagine o il primo video)
+  - **Ordine** e **Slug** facoltativi (lo slug è la parte finale dell'indirizzo; se manca la crea dal titolo)
+- **Nuova categoria:** tabella *Fascicoli*: Nome, Descrizione, Colore, Ordine; **Dentro a** per metterla dentro un'altra. Il testo scritto nella pagina del fascicolo appare in cima al fascicolo aperto.
+- **Pagine fisse** (Chi sono, Contatti…): tabella *Pagine*, con *Nel menu* per farle comparire in alto.
+- **Impostazioni del sito:** tabella *Impostazioni* (Titolo, Sottotitolo, Benvenuto, Descrizione, Piè di pagina, Ultimi fogli, una riga *Social: Nome* per ogni social con il link in *Valore*, e Logo/Firma/Icona con un'immagine nella colonna *Immagine*, se vuoi cambiarle).
+- **Quando esce sul sito:** entro un'ora. Per farlo subito: *Actions → Pubblica Fogli Volanti → Run workflow*.
+
+**Come viene tradotto ciò che scrivi in Notion**
+
+| In Notion | Sul sito |
+|---|---|
+| Titoli, grassetto, corsivo, barrato, elenchi, checklist, citazioni, tabelle, codice, divisori | uguali |
+| Testo con un colore di sfondo | evidenziatore |
+| Callout 📝 / 💡 / ℹ️ / ⚠️ (o colore giallo/verde/blu/rosso) | post-it giallo / verde / azzurro / rosa. Se inizia con una riga in grassetto, quella diventa il titolo del post-it |
+| Immagine (caricata o da link) con didascalia | foto con nastro adesivo e didascalia a mano |
+| Link YouTube incollato come *Video* o *Incorpora* | video |
+| Link Spotify incollato come *Incorpora* (o anche come segnalibro) | player Spotify |
+| Toggle | titolo in grassetto con il contenuto sotto |
+| Link a un'altra pagina della tabella Fogli | link al foglio sul sito |
+
+**Da non fare:** rinominare le quattro tabelle o le loro colonne, cancellare il file `contenuti/notion/database.json` dal repository.
+
+**Dove finiscono i contenuti:** in `contenuti/notion/` nel repository (testi, impostazioni e immagini ridotte a massimo 1600 px). Ogni aggiornamento è salvato come commit *Aggiornamento da Notion*, quindi hai sempre lo storico e le immagini restano anche se un giorno chiudi Notion. I file .md scritti a mano in `contenuti/cartelle` continuano a funzionare insieme a Notion.
+
+**Pausa dopo 60 giorni:** se il repository resta 60 giorni senza nessuna modifica, GitHub sospende il controllo orario e manda un'email. Si riattiva da *Actions → Pubblica Fogli Volanti → Enable workflow*.
+
+## Condividere sui social
+
+Ogni foglio ha un pulsante **Condividi**. Sul telefono apre il menu di condivisione (WhatsApp, Instagram, Telegram, Mail…); sul computer copia il link.
+Il link condiviso (es. `…/f/podcast/episodio-01/`) è una pagina che i social sanno leggere: mostra **titolo**, **estratto** e **immagine** del foglio, e porta subito al foglio sul sito. L'immagine viene ritagliata in automatico nel formato giusto (1200×630); se il foglio non ne ha, usa quella di Fogli Volanti (`assets/condivisione.jpg`). Anche i fascicoli e le pagine si possono condividere.
+
+Le pagine di condivisione vengono create durante la pubblicazione: non le trovi nel repository e non devi fare niente.
+Per vedere come appare un'anteprima: https://www.opengraph.xyz (incolla il link del foglio). Facebook e LinkedIn tengono in memoria le anteprime: se cambi immagine dopo aver già condiviso, aggiornale da https://developers.facebook.com/tools/debug e https://www.linkedin.com/post-inspector.
+
+## Web app su iPhone e Android
+
+Il sito si installa come un'app, con la sua icona, a schermo intero e con i fogli già letti disponibili anche offline.
+- **iPhone / iPad (Safari):** pulsante Condividi → *Aggiungi alla schermata Home*.
+- **Android (Chrome):** compare il banner *Installa*, oppure menu ⋮ → *Installa app*.
+Sulla scrivania del sito compare una volta un piccolo invito a installarla (si chiude con ×). Dopo ogni pubblicazione l'app si aggiorna da sola alla riapertura.
+Icone: `assets/icone/` · nome e colori dell'app: `manifest.webmanifest`.
+
 ## Dove si mette cosa
 
 ```
@@ -71,7 +137,7 @@ Senza `colore` il fascicolo è color cartoncino.
 
 ## Aggiornare l'indice
 
-Il sito è statico, quindi non può "guardare" dentro le cartelle da solo: legge l'elenco da `contenuti/indice.json`. Dopo aver aggiunto, rinominato o eliminato fogli lancia, dalla cartella del sito:
+Il sito è statico, quindi non può "guardare" dentro le cartelle da solo: legge l'elenco da `contenuti/indice.json`. Su GitHub l'indice viene rigenerato da solo a ogni pubblicazione; serve lanciarlo a mano solo per vedere il sito sul tuo computer. Dopo aver aggiunto, rinominato o eliminato fogli lancia, dalla cartella del sito:
 
 ```
 node strumenti/genera-indice.js

@@ -2,11 +2,21 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fogli Volanti</title>
   <meta name="description" content="Fogli Volanti — appunti, video e pensieri sparsi.">
-  <link rel="icon" id="favicon" href="assets/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <!--social--><!--/social-->
+
+  <!-- Web app (iOS e Android) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e7e1d4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fogli Volanti">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" id="favicon" href="assets/icone/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icone/apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -32,6 +42,7 @@
   </main>
 
   <footer id="piede" class="piede"></footer>
+  <div id="avviso" class="avviso" role="status" aria-live="polite"></div>
 
   <script src="assets/markdown.js"></script>
   <script src="assets/app.js"></script>

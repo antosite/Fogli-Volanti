@@ -1,0 +1,9 @@
+# creati in automatico durante la pubblicazione (non vanno salvati)
+/f/
+/p/
+/c/
+/condivisione/
+/sitemap.xml
+/robots.txt
+node_modules/
+.DS_Store

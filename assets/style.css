@@ -425,6 +425,60 @@ img { max-width: 100%; display: block; }
 .piede a { text-decoration: none; }
 .piede a:hover { color: var(--inchiostro); }
 
+/* ---------- Condivisione ---------- */
+.condividi {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-left: auto;
+  font: inherit; font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--azzurro-scuro);
+  background: rgba(0, 151, 178, .08);
+  border: 1.5px solid rgba(0, 151, 178, .35);
+  border-radius: 999px;
+  padding: 7px 13px 6px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.condividi:hover { background: var(--azzurro); border-color: var(--azzurro); color: #fff; }
+.condividi.su-cartella { margin: 16px 0 0; background: rgba(255,255,255,.45); color: inherit; border-color: rgba(0,0,0,.18); }
+.ico { width: 15px; height: 15px; flex: none; vertical-align: -2px; }
+
+.avviso {
+  position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); z-index: 50;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--inchiostro); color: var(--carta);
+  padding: 10px 18px; border-radius: 999px; font-size: 15px;
+  transition: opacity .25s, transform .25s;
+}
+.avviso.visibile { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Web app installabile ---------- */
+.installa {
+  position: fixed; z-index: 40;
+  left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+  max-width: 460px; margin: 0 auto;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 14px 14px 18px;
+  background: var(--carta); border-radius: 16px; box-shadow: var(--ombra-alta);
+  border-left: 5px solid var(--azzurro);
+  font-size: 15px; line-height: 1.35;
+  transform: translateY(140%); transition: transform .45s cubic-bezier(.2, .9, .3, 1.15);
+}
+.installa.visibile { transform: none; }
+.installa span { flex: 1; }
+.installa strong { display: block; font-family: var(--f-titolo); font-size: 17px; }
+.installa em { font-style: normal; font-weight: 600; }
+.installa .ico { width: 16px; height: 16px; color: var(--azzurro); }
+.installa-si { font: inherit; font-weight: 600; background: var(--azzurro); color: #fff; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.installa-no { font-size: 24px; line-height: 1; background: none; border: 0; color: var(--matita); cursor: pointer; padding: 4px 6px; }
+body[data-vista="f"] .installa, body[data-vista="p"] .installa { bottom: calc(86px + env(safe-area-inset-bottom)); }
+
+/* Rispetta la tacca e la barra in basso di iPhone/Android quando è installata */
+.testata { padding-top: max(28px, calc(env(safe-area-inset-top) + 12px)); padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+.controlli { bottom: calc(16px + env(safe-area-inset-bottom)); }
+.piede { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.app-installata body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+.app-installata .prosa, .app-installata input { -webkit-user-select: text; user-select: text; }
+
 /* ---------- Schermi piccoli ---------- */
 @media (max-width: 720px) {
   body { font-size: 17px; }
@@ -441,7 +495,19 @@ img { max-width: 100%; display: block; }
   .foglio-fori { left: 12px; }
   .foglio-fori i { width: 14px; height: 14px; }
   .prosa { font-size: 18px; }
-  .controlli { grid-template-columns: auto 1fr auto; bottom: 10px; }
+  .controlli { grid-template-columns: auto 1fr auto; bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .testata { padding-top: max(20px, calc(env(safe-area-inset-top) + 8px)); }
+  .condividi { margin-left: 0; }
+  /* testata compatta su telefono (soprattutto quando è installata come app) */
+  .testata { gap: 10px 12px; padding-bottom: 4px; }
+  .logo-box { width: 46px; height: 46px; border-radius: 13px; }
+  .logo { width: 34px; }
+  .testata-marchio strong { font-size: 26px; }
+  .testata-marchio small { font-size: 18px; }
+  .menu { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 10px; width: calc(100% + 32px); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu a { white-space: nowrap; font-size: 12px; padding: 7px 10px; }
+  .cerca input { padding-top: 8px; padding-bottom: 8px; }
   .sfoglia em { display: none; }
   .sfoglia { padding: 10px 16px; }
   .cartella-linguetta { min-width: 55%; font-size: 22px; }
