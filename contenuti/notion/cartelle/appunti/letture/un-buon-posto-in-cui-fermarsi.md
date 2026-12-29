@@ -7,7 +7,7 @@ Da quando ho iniziato, ho letto più libri di quanto mi aspettassi, sfiorando la
 
 ![Matteo Bussola (sempre) una sicurezza](notion/immagini/445e92c2-0ff7b7546c.jpg "Matteo Bussola (sempre) una sicurezza")
 
-> Che la vita non è una montagna da scalare, un treno da non perdere, un obiettivo da centrare, ma è una piccola stnza da arredare con cura.
+> Che la vita non è una montagna da scalare, un treno da non perdere, un obiettivo da centrare, ma è una piccola stanza da arredare con cura.
 
 Il libro è una raccolta di racconti che mi ha colpito davvero tanto, forse più del dovuto, perché tocca alcuni tasti personali, presenti e passati.
 
