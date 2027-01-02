@@ -95,16 +95,6 @@ async function tutti(metodo, percorso, corpo) {
 const figli = (id) => tutti("GET", `/blocks/${id}/children`);
 
 /* ======================= schema delle tabelle ======================= */
-const COLORI = {
-  "Azzurro": "#0097b2", "Azzurro chiaro": "#5fbccc", "Celeste": "#a8dbe4",
-  "Giallo": "#ffbd59", "Giallo chiaro": "#ffd99b", "Cartoncino": "#f6dcaa",
-  "Salvia": "#c3c9a4", "Terracotta": "#dba58a", "Rosa antico": "#e8b4a8",
-};
-const COLORI_NOTION = { "Azzurro": "blue", "Azzurro chiaro": "blue", "Celeste": "blue", "Giallo": "yellow", "Giallo chiaro": "yellow", "Cartoncino": "brown", "Salvia": "green", "Terracotta": "orange", "Rosa antico": "pink" };
-const nomeColore = (hex) => {
-  const h = String(hex || "").toLowerCase();
-  return Object.keys(COLORI).find((k) => COLORI[k] === h) || (h.startsWith("#") ? h : null);
-};
 const testo = (t) => [{ type: "text", text: { content: String(t ?? "").slice(0, 2000) } }];
 const STATI = { select: { options: [{ name: "Bozza", color: "gray" }, { name: "Pubblicato", color: "green" }] } };
 
@@ -114,8 +104,6 @@ const SCHEMI = {
     proprieta: {
       "Nome": { title: {} },
       "Descrizione": { rich_text: {} },
-      "Colore": { select: { options: Object.keys(COLORI).map((n) => ({ name: n, color: COLORI_NOTION[n] })) } },
-      "Etichetta": { rich_text: {} },
       "Ordine": { number: {} },
       "Slug": { rich_text: {} },
     },
@@ -132,6 +120,7 @@ const SCHEMI = {
       "Copertina": { files: {} },
       "Ordine": { number: {} },
       "Slug": { rich_text: {} },
+      "Visualizzazioni": { number: {} },
     }),
   },
   Pagine: {
@@ -142,6 +131,7 @@ const SCHEMI = {
       "Nel menu": { checkbox: {} },
       "Ordine": { number: {} },
       "Slug": { rich_text: {} },
+      "Visualizzazioni": { number: {} },
     },
   },
   Impostazioni: {
@@ -150,6 +140,7 @@ const SCHEMI = {
       "Voce": { title: {} },
       "Valore": { rich_text: {} },
       "Immagine": { files: {} },
+      "A cosa serve": { rich_text: {} },
     },
   },
 };
@@ -416,8 +407,8 @@ async function creaPagina(dbId, proprieta, blocchi, icona) {
 
 async function aggiungiGuida() {
   const guida = [
-    { type: "callout", callout: { icon: { type: "emoji", emoji: "🪁" }, color: "blue_background", rich_text: richText("**Come funziona**\nScrivi i fogli nella tabella **Fogli**: si apre ogni riga come una pagina e la scrivi come vuoi. Sul sito escono solo quelli con **Stato = Pubblicato**. Le categorie sono in **Fascicoli**, le pagine fisse (Chi sono, Contatti…) in **Pagine**, titolo, testi e social del sito in **Impostazioni**. Il sito si aggiorna da solo ogni ora; se hai fretta, su GitHub: Actions → Pubblica Fogli Volanti → Run workflow.") } },
-    { type: "callout", callout: { icon: { type: "emoji", emoji: "✍️" }, color: "gray_background", rich_text: richText("**Trucchi**\nCallout con 💡 = post-it verde, ⚠️ = rosa, ℹ️ = azzurro, altre emoji = giallo. Testo evidenziato con un colore = evidenziatore. Link YouTube o Spotify incollati come “Incorpora” = player. La didascalia delle immagini diventa la scritta a mano. Non rinominare le quattro tabelle e non cambiare i nomi delle colonne.") } },
+    { type: "callout", callout: { icon: { type: "emoji", emoji: "🪁" }, color: "blue_background", rich_text: richText("**Come funziona**\nScrivi i fogli nella tabella **Fogli**: si apre ogni riga come una pagina e la scrivi come vuoi. Sul sito escono solo quelli con **Stato = Pubblicato**. Le categorie sono in **Fascicoli**, le pagine fisse (Chi sono, Contatti…) in **Pagine**, titolo, social e statistiche del sito in **Impostazioni**. La colonna **Visualizzazioni** si riempie da sola. Il sito si aggiorna da solo ogni ora; se hai fretta, su GitHub: Actions → Pubblica Fogli Volanti → Run workflow.") } },
+    { type: "callout", callout: { icon: { type: "emoji", emoji: "✍️" }, color: "gray_background", rich_text: richText("**Trucchi**\nCallout = nota con una riga nera sopra; se inizia in grassetto, quella riga diventa il titolo. Testo con un colore di sfondo = evidenziato in grigio. Link YouTube o Spotify incollati come “Incorpora” = player. La didascalia delle immagini compare sotto, in corsivo. La Copertina fa da immagine del video e da anteprima sui social. Non rinominare le quattro tabelle e non cambiare i nomi delle colonne.") } },
   ];
   await api("PATCH", `/blocks/${PAGINA}/children`, { children: guida });
 }
@@ -486,10 +477,7 @@ async function importa(ids) {
         "Slug": { rich_text: testo(c.nome) },
       };
       if (m.descrizione) props["Descrizione"] = { rich_text: testo(m.descrizione) };
-      if (m.etichetta) props["Etichetta"] = { rich_text: testo(m.etichetta) };
       if (typeof m.ordine === "number") props["Ordine"] = { number: m.ordine };
-      const col = nomeColore(m.colore);
-      if (col) props["Colore"] = { select: { name: col } };
       if (padreId) props["Dentro a"] = { relation: [{ id: padreId }] };
       id = await creaPagina(ids.Fascicoli, props, c.body.trim() ? await mdANotion(c.body, fileNotion) : []);
       nCartelle++;
@@ -523,14 +511,20 @@ async function importa(ids) {
   let sito = {};
   try { sito = JSON.parse(fs.readFileSync(path.join(CONT, "sito.json"), "utf8")); } catch {}
   const voci = [
-    ["Titolo", sito.titolo], ["Sottotitolo", sito.sottotitolo], ["Autore", sito.autore],
-    ["Descrizione", sito.descrizione], ["Benvenuto", sito.intro], ["Piè di pagina", sito.piede],
-    ["Ultimi fogli", sito.ultimiFogli != null ? String(sito.ultimiFogli) : "6"],
-    ...(sito.social || []).map((s) => [`Social: ${s.nome}`, s.url]),
-    ["Logo", ""], ["Firma", ""], ["Icona", ""],
+    ["Titolo", sito.titolo, "La scritta in alto. L'ultima parola va in corsivo."],
+    ["Descrizione", sito.descrizione, "Il testo dell'anteprima quando si condivide il sito, e per Google."],
+    ["Autore", sito.autore, "Il nome nei crediti."],
+    ["Piè di pagina", sito.piede, "La riga in fondo a ogni pagina."],
+    ...(sito.social || []).map((x) => [`Social: ${x.nome}`, x.url, "Link in fondo al sito. Per aggiungerne uno: nuova riga “Social: Nome”."]),
+    ["Statistiche", "", "Il codice di GoatCounter (la parte prima di .goatcounter.com). Vuoto = visualizzazioni non contate."],
+    ["Mostra visualizzazioni", "no", "sì = il numero si vede anche sul sito. no = lo vedi solo tu."],
+    ["Visualizzazioni totali", "", "Si riempie da sola."],
+    ["Firma", "", "Immagine in fondo al sito (colonna Immagine). Vuota = logo anto."],
+    ["Logo", "", "Immagine in alto a destra (colonna Immagine). Vuota = i due fogli."],
+    ["Icona", "", "Icona della scheda del browser (colonna Immagine). Vuota = i due fogli."],
   ];
-  for (const [voce, valore] of voci) {
-    await api("POST", "/pages", { parent: { database_id: ids.Impostazioni }, properties: { "Voce": { title: testo(voce) }, "Valore": { rich_text: valore ? testo(valore) : [] } } });
+  for (const [voce, valore, aiuto] of voci) {
+    await api("POST", "/pages", { parent: { database_id: ids.Impostazioni }, properties: { "Voce": { title: testo(voce) }, "Valore": { rich_text: valore ? testo(valore) : [] }, "A cosa serve": { rich_text: testo(aiuto) } } });
   }
   log(`  ✓ impostazioni (${voci.length} voci)`);
   log(`✓ Importati ${nCartelle} fascicoli, ${nFogli} fogli e ${nPagine} pagine`);
@@ -625,15 +619,15 @@ async function scarica(url, chiave, nomeSuggerito) {
     return null;
   }
 }
-function chiaveFile(oggetto, id, extra = "") {
+function chiaveFile(oggetto, id) {
   // stessa immagine = stesso nome di file, così non la riscarichiamo a ogni giro
   const url = oggetto.type === "external" ? oggetto.external.url : oggetto.file.url.split("?")[0];
-  return `${breve(id)}-${hash(url + extra)}`;
+  return `${breve(id)}-${hash(url)}`;
 }
-async function urlFile(oggetto, id, extra) {
+async function urlFile(oggetto, id) {
   if (!oggetto) return null;
   if (oggetto.type === "external") return oggetto.external.url;
-  return scarica(oggetto.file.url, chiaveFile(oggetto, id, extra), oggetto.name);
+  return scarica(oggetto.file.url, chiaveFile(oggetto, id), oggetto.name);
 }
 
 function rtAMd(rt) {
@@ -745,7 +739,7 @@ async function blocchiAMd(blocchi, paginaId, rientro = "") {
       case "divider": out.push("---", ""); break;
       case "equation": out.push("`" + d.expression + "`", ""); break;
       case "image": {
-        const u = await urlFile(d, b.id, b.last_edited_time);
+        const u = await urlFile(d, b.id);
         if (u) out.push(`![${cap}](${u}${cap ? ` "${cap}"` : ""})`, "");
         break;
       }
@@ -753,18 +747,18 @@ async function blocchiAMd(blocchi, paginaId, rientro = "") {
         const u = d.type === "external" ? d.external.url : null;
         if (u && embedMd(u, cap)) out.push(embedMd(u, cap), "");
         else {
-          const f = await urlFile(d, b.id, b.last_edited_time);
+          const f = await urlFile(d, b.id);
           if (f) out.push(`<figure class="video"><video controls playsinline preload="metadata" src="${/^https?:/.test(f) ? f : "contenuti/" + f}" style="width:100%;border-radius:3px"></video></figure>`, "");
         }
         break;
       }
       case "audio": {
-        const f = await urlFile(d, b.id, b.last_edited_time);
+        const f = await urlFile(d, b.id);
         if (f) out.push(`<audio controls preload="metadata" src="${/^https?:/.test(f) ? f : "contenuti/" + f}" style="width:100%"></audio>`, "");
         break;
       }
       case "file": case "pdf": {
-        const f = await urlFile(d, b.id, b.last_edited_time);
+        const f = await urlFile(d, b.id);
         if (f) out.push(`[📎 ${cap || d.name || "Allegato"}](${f})`, "");
         break;
       }
@@ -899,13 +893,10 @@ async function sincronizza(ids) {
     const p = percorsi.get(f.id.replace(/-/g, ""));
     const dir = path.join(OUT, "cartelle", ...p.split("/"));
     fs.mkdirSync(dir, { recursive: true });
-    const col = valore(f, "Colore");
     const corpo = await blocchiAMd(await figli(f.id), f.id);
     fs.writeFileSync(path.join(dir, "_cartella.md"), yaml({
       titolo: valore(f, "Nome") || "Fascicolo",
       descrizione: valore(f, "Descrizione"),
-      colore: col ? (COLORI[col] || (/^#[0-9a-f]{3,8}$/i.test(col) ? col : null)) : null,
-      etichetta: valore(f, "Etichetta"),
       ordine: valore(f, "Ordine"),
     }) + corpo.trim() + "\n");
   }
@@ -917,8 +908,8 @@ async function sincronizza(ids) {
     fs.mkdirSync(dir, { recursive: true });
     let copertina = null;
     const files = valore(f, "Copertina") || [];
-    if (files[0]) copertina = await urlFile(files[0], f.id, "copertina" + f.last_edited_time);
-    else if (f.cover) copertina = await urlFile(f.cover, f.id, "cover");
+    if (files[0]) copertina = await urlFile(files[0], f.id);
+    else if (f.cover) copertina = await urlFile(f.cover, f.id);
     const corpo = await blocchiAMd(await figli(f.id), f.id);
     const data = valore(f, "Data") || f.created_time.slice(0, 10);
     fs.writeFileSync(path.join(dir, `${f._slug}.md`), yaml({
@@ -936,7 +927,7 @@ async function sincronizza(ids) {
   for (const p of pagPubbl) {
     const corpo = await blocchiAMd(await figli(p.id), p.id);
     const files = [];
-    if (p.cover) files.push(await urlFile(p.cover, p.id, "cover"));
+    if (p.cover) files.push(await urlFile(p.cover, p.id));
     fs.writeFileSync(path.join(OUT, "pagine", `${p._slug}.md`), yaml({
       titolo: valore(p, "Titolo") || "Pagina",
       ordine: valore(p, "Ordine"),
@@ -956,8 +947,9 @@ async function sincronizza(ids) {
     const img = (valore(r, "Immagine") || [])[0];
     const k = voce.toLowerCase();
     if (k.startsWith("social:")) { if (v) social.push({ nome: voce.slice(7).trim(), url: v, _ordine: r.created_time }); continue; }
-    if (k === "ultimi fogli") { const n = parseInt(v, 10); if (n > 0) sito.ultimiFogli = n; continue; }
-    if (["logo", "firma", "icona"].includes(k)) { if (img) { const u = await urlFile(img, r.id, "imp" + r.last_edited_time); if (u) sito[k] = /^https?:/.test(u) ? u : "contenuti/" + u; } continue; }
+    if (k === "statistiche") { const c = codiceStatistiche(v); if (c) sito.statistiche = c; continue; }
+    if (k === "mostra visualizzazioni") { if (/^(s[iì]|yes|true|x)$/i.test(v || "")) sito.mostraVisite = true; continue; }
+    if (["logo", "firma", "icona"].includes(k)) { if (img) { const u = await urlFile(img, r.id); if (u) sito[k] = /^https?:/.test(u) ? u : "contenuti/" + u; } continue; }
     if (CHIAVI[k] && v) sito[CHIAVI[k]] = v;
   }
   if (social.length) sito.social = social.sort((a, b) => a._ordine.localeCompare(b._ordine)).map(({ nome, url }) => ({ nome, url }));
@@ -970,6 +962,39 @@ async function sincronizza(ids) {
     for (const f of fs.readdirSync(DIR_IMG)) if (!usate.has(f)) { fs.rmSync(path.join(DIR_IMG, f)); tolte++; }
     if (tolte) log(`  − ${tolte} immagini non più usate tolte`);
   }
+  return { codice: sito.statistiche, fogli: daPubblicare, pagine: pagPubbl, impostazioni };
+}
+
+/* ======================= visualizzazioni (GoatCounter → Notion) ======================= */
+// accetta "fogli", "fogli.goatcounter.com" o l'indirizzo intero
+function codiceStatistiche(v) {
+  const m = String(v || "").trim().toLowerCase().match(/^(?:https?:\/\/)?([a-z0-9][a-z0-9-]*)(?:\.goatcounter\.com(?:\/.*)?)?$/);
+  return m ? m[1] : null;
+}
+async function leggiVisite(codice, percorso) {
+  await pausa(Math.min(300, PAUSA)); // GoatCounter accetta 4 richieste al secondo
+  const r = await fetch(`https://${codice}.goatcounter.com/counter/${encodeURIComponent(percorso)}.json`, { signal: AbortSignal.timeout(15000) });
+  if (r.status === 404) return 0; // pagina mai visitata
+  if (!r.ok) throw new Error(r.status === 403 ? "in GoatCounter attiva “Allow adding visitor counts on your website” (Settings)" : `GoatCounter ha risposto ${r.status}`);
+  return Number(String((await r.json()).count).replace(/\D/g, "")) || 0;
+}
+async function aggiornaVisite({ codice, fogli, pagine, impostazioni }) {
+  if (!codice) return;
+  let cambiati = 0;
+  const righe = [...fogli.map((f) => [f, `/f/${f._cartella ? f._cartella + "/" : ""}${f._slug}`]), ...pagine.map((p) => [p, `/p/${p._slug}`])];
+  for (const [riga, percorso] of righe) {
+    if (!prop(riga, "Visualizzazioni")) continue; // colonna tolta: si salta
+    const n = await leggiVisite(codice, percorso);
+    if (n === (valore(riga, "Visualizzazioni") || 0)) continue;
+    await api("PATCH", `/pages/${riga.id}`, { properties: { "Visualizzazioni": { number: n } } });
+    cambiati++;
+  }
+  const totale = impostazioni.find((r) => /^visualizzazioni totali$/i.test(valore(r, "Voce") || ""));
+  if (totale) {
+    const n = String(await leggiVisite(codice, "TOTAL"));
+    if (n !== valore(totale, "Valore")) await api("PATCH", `/pages/${totale.id}`, { properties: { "Valore": { rich_text: testo(n) } } });
+  }
+  log(`  ✓ visualizzazioni aggiornate (${cambiati} cambiate)`);
 }
 
 /* ======================= avvio ======================= */
@@ -990,7 +1015,9 @@ async function main() {
   }
   const { ids, nuove } = await preparaDatabase();
   if (nuove && fs.existsSync(path.join(CONT, "cartelle"))) await importa(ids);
-  await sincronizza(ids);
+  const letto = await sincronizza(ids);
+  // le statistiche non devono mai fermare la pubblicazione
+  try { await aggiornaVisite(letto); } catch (e) { log(`  ! visualizzazioni non aggiornate: ${e.message}`); }
   log("✓ Notion sincronizzato");
 }
 

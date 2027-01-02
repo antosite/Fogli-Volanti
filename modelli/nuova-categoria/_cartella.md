@@ -1,15 +1,11 @@
 ---
-# Nome del fascicolo (se manca usa il nome della cartella)
+# Nome della cartella (se manca usa il nome del file)
 titolo: Nuova categoria
-# Frase breve mostrata sulla copertina del fascicolo
+# Frase breve mostrata quando si apre la cartella
 descrizione: Di cosa parlano i fogli di questa categoria.
-# Colore del fascicolo (codice esadecimale). Brand: azzurro #0097b2, giallo #ffbd59
-colore: #ffbd59
-# Scritta sull'etichetta, se vuoi diversa dal titolo (facoltativa)
-etichetta: Nuova
-# Posizione tra i fascicoli (1 = primo)
+# Posizione tra le cartelle (1 = prima)
 ordine: 4
 ---
 
-Testo facoltativo che appare in cima al fascicolo aperto.
+Testo facoltativo che appare in cima alla cartella aperta.
 Dentro questa cartella metti i fogli (.md) ed eventuali sottocartelle.

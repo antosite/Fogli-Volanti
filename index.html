@@ -9,42 +9,38 @@
 
   <!-- Web app (iOS e Android) -->
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#e7e1d4">
+  <meta name="theme-color" content="#f2ead8">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Fogli Volanti">
+  <meta name="apple-mobile-web-app-title" content="Fogli volanti">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="icon" id="favicon" href="assets/icone/favicon-64.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/icone/apple-touch-icon.png">
+  <link rel="icon" id="favicon" href="assets/icone/favicon-64.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icone/apple-touch-icon.png?v=2">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preload" href="assets/caratteri/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- ?v= viene aggiornato da solo a ogni pubblicazione -->
+  <link rel="stylesheet" href="assets/style.css?v=sviluppo">
 </head>
-<body data-vista="home">
+<body class="elenca">
   <header class="testata">
-    <a class="testata-marchio" href="#/">
-      <span class="logo-box"><img id="logo" class="logo" src="assets/logo-fogli-volanti.png" alt=""></span>
-      <span>
-        <strong id="testata-titolo">Fogli Volanti</strong>
-        <small id="testata-sotto"></small>
-      </span>
+    <a class="marchio" href="#/" aria-label="Fogli volanti, pagina iniziale">
+      <b id="marchio">Fogli <i>volanti</i></b>
+      <svg class="simbolo" viewBox="0 0 422 376" aria-hidden="true"><path fill="#8f8a82" d="M0 36 249 0l46 326L46 362z"/><path d="m192 43 230 28-37 304-230-28z"/></svg>
     </a>
-    <nav id="menu" class="menu" aria-label="Pagine"></nav>
-    <form id="cerca" class="cerca" role="search">
-      <input id="cerca-campo" type="search" placeholder="Cerca tra i fogli…" aria-label="Cerca tra i fogli">
-    </form>
+    <div class="barra">
+      <nav id="menu" class="menu" aria-label="Pagine"></nav>
+      <form id="cerca" class="cerca" role="search" action="#">
+        <input id="cerca-campo" type="search" enterkeyhint="search" autocomplete="off" placeholder="Cerca un foglio" aria-label="Cerca un foglio">
+      </form>
+    </div>
   </header>
 
-  <main id="app" class="app">
-    <p class="caricamento">Raccolgo i fogli dalla scrivania…</p>
-  </main>
+  <main id="app"></main>
 
   <footer id="piede" class="piede"></footer>
   <div id="avviso" class="avviso" role="status" aria-live="polite"></div>
 
-  <script src="assets/markdown.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/markdown.js?v=sviluppo"></script>
+  <script src="assets/app.js?v=sviluppo"></script>
 </body>
 </html>

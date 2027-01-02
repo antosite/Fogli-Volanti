@@ -1,6 +1,6 @@
 # Fogli Volanti — istruzioni
 
-Un sito statico in cui ogni articolo è un **foglio** (un file `.md`), le categorie sono **fascicoli** (cartelle) e le pagine fisse (Chi sono, Contatti…) sono **appunti appesi in bacheca**. Nessun database, nessun pannello: scrivi file di testo e li carichi.
+Un sito statico, minimale e tutto testo: le categorie sono **cartelle** nere in un elenco, ogni articolo è un **foglio** e le pagine fisse (Chi sono, Contatti…) stanno nel menu in alto. I contenuti si scrivono in Notion oppure in file `.md`.
 
 ## Notion: scrivere i fogli da Notion
 
@@ -25,12 +25,13 @@ Il sito può prendere tutti i contenuti da Notion. Ogni ora (o quando vuoi tu) l
 
 - **Nuovo foglio:** nella tabella *Fogli* → *New / Nuovo*. Si apre una pagina: scrivi il testo come in qualsiasi pagina Notion. Compila le colonne:
   - **Stato** → *Pubblicato* (con *Bozza* o vuoto non esce sul sito)
-  - **Fascicolo** → la categoria (vuoto = foglio sparso sulla scrivania)
+  - **Fascicolo** → la categoria (vuoto = foglio fuori dalle cartelle, in fondo all'elenco)
   - **Data**, **Tag**, **Estratto** (il testo dell'anteprima e della condivisione), **Copertina** (immagine dell'anteprima; se manca usa la copertina della pagina Notion, la prima immagine o il primo video)
   - **Ordine** e **Slug** facoltativi (lo slug è la parte finale dell'indirizzo; se manca la crea dal titolo)
-- **Nuova categoria:** tabella *Fascicoli*: Nome, Descrizione, Colore, Ordine; **Dentro a** per metterla dentro un'altra. Il testo scritto nella pagina del fascicolo appare in cima al fascicolo aperto.
+- **Nuova categoria:** tabella *Fascicoli*: Nome, Descrizione, Ordine; **Dentro a** per metterla dentro un'altra. Il testo scritto nella pagina del fascicolo appare in cima al fascicolo aperto.
 - **Pagine fisse** (Chi sono, Contatti…): tabella *Pagine*, con *Nel menu* per farle comparire in alto.
-- **Impostazioni del sito:** tabella *Impostazioni* (Titolo, Sottotitolo, Benvenuto, Descrizione, Piè di pagina, Ultimi fogli, una riga *Social: Nome* per ogni social con il link in *Valore*, e Logo/Firma/Icona con un'immagine nella colonna *Immagine*, se vuoi cambiarle).
+- **Impostazioni del sito:** tabella *Impostazioni*. La colonna *A cosa serve* spiega ogni voce. *Sottotitolo*, *Benvenuto* e *Ultimi fogli* appartenevano alla vecchia grafica e non si vedono più.
+- **Visualizzazioni:** la colonna *Visualizzazioni* in *Fogli* e *Pagine* si riempie da sola (vedi sotto).
 - **Quando esce sul sito:** entro un'ora. Per farlo subito: *Actions → Pubblica Fogli Volanti → Run workflow*.
 
 **Come viene tradotto ciò che scrivi in Notion**
@@ -38,9 +39,9 @@ Il sito può prendere tutti i contenuti da Notion. Ogni ora (o quando vuoi tu) l
 | In Notion | Sul sito |
 |---|---|
 | Titoli, grassetto, corsivo, barrato, elenchi, checklist, citazioni, tabelle, codice, divisori | uguali |
-| Testo con un colore di sfondo | evidenziatore |
-| Callout 📝 / 💡 / ℹ️ / ⚠️ (o colore giallo/verde/blu/rosso) | post-it giallo / verde / azzurro / rosa. Se inizia con una riga in grassetto, quella diventa il titolo del post-it |
-| Immagine (caricata o da link) con didascalia | foto con nastro adesivo e didascalia a mano |
+| Testo con un colore di sfondo | evidenziato in grigio |
+| Callout | nota con una riga nera sopra. Se inizia con una riga in grassetto, quella diventa il titolo in corsivo |
+| Immagine (caricata o da link) con didascalia | immagine con la didascalia in corsivo |
 | Link YouTube incollato come *Video* o *Incorpora* | video |
 | Link Spotify incollato come *Incorpora* (o anche come segnalibro) | player Spotify |
 | Toggle | titolo in grassetto con il contenuto sotto |
@@ -52,10 +53,26 @@ Il sito può prendere tutti i contenuti da Notion. Ogni ora (o quando vuoi tu) l
 
 **Pausa dopo 60 giorni:** se il repository resta 60 giorni senza nessuna modifica, GitHub sospende il controllo orario e manda un'email. Si riattiva da *Actions → Pubblica Fogli Volanti → Enable workflow*.
 
+## Visualizzazioni (GoatCounter)
+
+Il sito conta le visite di ogni foglio, di ogni pagina e del sito intero con [GoatCounter](https://www.goatcounter.com): gratuito per siti personali, senza cookie.
+
+**Attivarlo (una volta sola)**
+1. Registrati su https://www.goatcounter.com/signup e scegli un codice, ad esempio `foglivolanti`. Le statistiche saranno su `https://foglivolanti.goatcounter.com`.
+2. Lì apri *Settings* e attiva **Allow adding visitor counts on your website**: serve per portare i numeri in Notion.
+3. In Notion, tabella *Impostazioni*, scrivi il codice nella colonna *Valore* della voce **Statistiche**.
+
+**Dove si vedono i numeri**
+- In Notion: colonna *Visualizzazioni* di *Fogli* e *Pagine*, e voce *Visualizzazioni totali* nelle *Impostazioni*. Si aggiornano a ogni giro dell'automazione; GoatCounter può impiegare fino a 4 ore a mostrare le visite nuove.
+- Su GoatCounter: grafici per giorno, provenienza (Instagram, Google…), paese, dispositivo.
+- Sul sito, solo se nelle *Impostazioni* metti **Mostra visualizzazioni** su `sì`.
+
+**Non contare le tue visite:** apri una volta `…/#/non-contarmi` su ogni tuo dispositivo (nell'app installata e nel browser sono separati). Riaprendolo si torna a contare.
+
 ## Condividere sui social
 
 Ogni foglio ha un pulsante **Condividi**. Sul telefono apre il menu di condivisione (WhatsApp, Instagram, Telegram, Mail…); sul computer copia il link.
-Il link condiviso (es. `…/f/podcast/episodio-01/`) è una pagina che i social sanno leggere: mostra **titolo**, **estratto** e **immagine** del foglio, e porta subito al foglio sul sito. L'immagine viene ritagliata in automatico nel formato giusto (1200×630); se il foglio non ne ha, usa quella di Fogli Volanti (`assets/condivisione.jpg`). Anche i fascicoli e le pagine si possono condividere.
+Il link condiviso (es. `…/f/podcast/episodio-01/`) è una pagina che i social sanno leggere: mostra **titolo**, **estratto** e **immagine** del foglio, e porta subito al foglio sul sito. L'immagine viene ritagliata in automatico nel formato giusto (1200×630); se il foglio non ne ha, usa quella di Fogli Volanti (`assets/condivisione.jpg`). Anche le cartelle e le pagine si possono condividere.
 
 Le pagine di condivisione vengono create durante la pubblicazione: non le trovi nel repository e non devi fare niente.
 Per vedere come appare un'anteprima: https://www.opengraph.xyz (incolla il link del foglio). Facebook e LinkedIn tengono in memoria le anteprime: se cambi immagine dopo aver già condiviso, aggiornale da https://developers.facebook.com/tools/debug e https://www.linkedin.com/post-inspector.
@@ -65,23 +82,23 @@ Per vedere come appare un'anteprima: https://www.opengraph.xyz (incolla il link 
 Il sito si installa come un'app, con la sua icona, a schermo intero e con i fogli già letti disponibili anche offline.
 - **iPhone / iPad (Safari):** pulsante Condividi → *Aggiungi alla schermata Home*.
 - **Android (Chrome):** compare il banner *Installa*, oppure menu ⋮ → *Installa app*.
-Sulla scrivania del sito compare una volta un piccolo invito a installarla (si chiude con ×). Dopo ogni pubblicazione l'app si aggiorna da sola alla riapertura.
+Nell'elenco compare una volta un piccolo invito a installarla (si chiude con ×). Dopo ogni pubblicazione l'app si aggiorna da sola alla riapertura.
 Icone: `assets/icone/` · nome e colori dell'app: `manifest.webmanifest`.
 
 ## Dove si mette cosa
 
 ```
 contenuti/
-├── sito.json                 ← titolo, sottotitolo, testo di benvenuto, social
+├── sito.json                 ← titolo, descrizione, social, statistiche
 ├── indice.json               ← generato in automatico, non toccarlo
 ├── immagini/                 ← tutte le immagini
 ├── pagine/                   ← pagine fisse (compaiono nel menu in alto)
 │   ├── chi-sono.md
 │   └── contatti.md
-└── cartelle/                 ← i fascicoli
-    ├── benvenuto.md          ← un foglio qui = "foglio sparso" sulla scrivania
-    ├── video/                ← una cartella = un fascicolo
-    │   ├── _cartella.md      ← (facoltativo) titolo, colore, descrizione del fascicolo
+└── cartelle/                 ← le categorie
+    ├── benvenuto.md          ← un foglio qui = foglio fuori dalle cartelle
+    ├── video/                ← una cartella = una categoria
+    │   ├── _cartella.md      ← (facoltativo) titolo e descrizione della cartella
     │   ├── come-monto-un-video.md
     │   └── attrezzatura.md
     └── appunti/
@@ -105,11 +122,11 @@ contenuti/
 
    Tutto è facoltativo. Altre opzioni utili:
    - `estratto: …` il testo dell'anteprima (se manca, prende l'inizio del foglio)
-   - `ordine: 1` per decidere l'ordine dei fogli nel fascicolo (altrimenti va dal più recente)
+   - `ordine: 1` per decidere l'ordine dei fogli nella cartella (altrimenti va dal più recente)
    - `bozza: true` per nascondere il foglio finché non è pronto
    - nelle pagine, `menu: false` le toglie dal menu in alto
 
-3. Sotto scrivi il testo. Il foglio **Appunti → Come si scrive un foglio** mostra tutta la formattazione disponibile: grassetto, liste, immagini con didascalia, video, post-it colorati, tabelle.
+3. Sotto scrivi il testo. Il foglio **Appunti → Come si scrive un foglio** mostra tutta la formattazione disponibile: grassetto, liste, immagini con didascalia, video, note, tabelle.
 4. Aggiorna l'indice (vedi sotto).
 
 **Video YouTube**: incolla il link da solo su una riga, oppure scrivi `::youtube[link](didascalia)`.
@@ -119,7 +136,7 @@ contenuti/
 **Modelli pronti**: nella cartella `modelli/` trovi file da copiare per articolo, episodio del podcast, post con video, pagina e categoria.
 Se il foglio non ha una copertina, l'anteprima usa la prima immagine o la miniatura del primo video.
 
-## Un nuovo fascicolo
+## Una nuova cartella
 
 Crea una cartella dentro `contenuti/cartelle/`. Se vuoi personalizzarlo aggiungi `_cartella.md`:
 
@@ -127,13 +144,10 @@ Crea una cartella dentro `contenuti/cartelle/`. Se vuoi personalizzarlo aggiungi
 ---
 titolo: Video
 descrizione: Dietro le quinte dei video del canale.
-colore: #a9bfcf
 ordine: 1
 ---
-Testo facoltativo che appare in cima al fascicolo aperto.
+Testo facoltativo che appare in cima alla cartella aperta.
 ```
-
-Senza `colore` il fascicolo è color cartoncino.
 
 ## Aggiornare l'indice
 
@@ -192,14 +206,13 @@ Netlify o Cloudflare Pages: collega il repository, comando di build `node strume
 ## Personalizzare
 
 - Testi generali e link social: `contenuti/sito.json`
-- Colori e caratteri: le variabili in cima a `assets/style.css`
-- Colori del brand (azzurro `#0097b2`, giallo `#ffbd59`): le variabili `--azzurro` e `--giallo` in cima a `assets/style.css`
-- **Logo** dei fogli: `assets/logo-fogli-volanti.png` (voce `"logo"` in `sito.json`), mostrato dentro il riquadro azzurro
+- Colori e grandezza dei caratteri: le variabili in cima a `assets/style.css` (`--carta`, `--nero`, `--grigio`, `--voce`, `--base`)
+- **Simbolo** dei due fogli in alto: è disegnato in `index.html`. Per usare un'immagine, voce *Logo* nelle Impostazioni di Notion
 - **Firma "anto"** nel piè di pagina: `assets/logo-anto.png` (voce `"firma"`; togli la voce per nasconderla)
 - **Icona della scheda del browser:** `assets/favicon.png` (voce `"icona"`)
 
 ## Come si usa il sito
 
-- Clic su un fascicolo → si apre e mostra i fogli (e le eventuali sottocartelle)
-- Clic su un foglio → lo leggi. Per sfogliare: frecce ← → della tastiera, i pulsanti nella barra in basso, i pallini, oppure trascina col dito sul telefono
-- Clic su un tag o ricerca in alto → trova i fogli per titolo, testo d'anteprima, tag o fascicolo
+- Clic su una cartella → si apre sul posto: descrizione, fogli e sottocartelle (chiuse finché non ci clicchi)
+- Clic su un foglio → lo leggi a tutto schermo. Per sfogliare: i link in fondo, le frecce ← → della tastiera, oppure trascina col dito sul telefono
+- Clic su un tag o ricerca in alto → trova i fogli per titolo, testo d'anteprima, tag o cartella

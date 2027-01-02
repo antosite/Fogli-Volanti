@@ -181,7 +181,7 @@ const escHtml = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;"
 
 async function immagineSocial(copertina, sharp, cache) {
   // Restituisce il percorso (relativo alla radice del sito) dell'immagine da mostrare nelle anteprime.
-  if (!copertina) return "assets/condivisione.jpg";
+  if (!copertina) return "assets/condivisione.jpg?v=2";
   const sorgente = copertina.src;
   const chiave = crypto.createHash("sha1").update(sorgente).digest("hex").slice(0, 12);
   if (cache.has(chiave)) return cache.get(chiave);
@@ -209,7 +209,7 @@ async function immagineSocial(copertina, sharp, cache) {
     // senza sharp: usa l'originale se è un formato che i social leggono, altrimenti quella predefinita
     if (locale && /\.(jpe?g|png|webp|gif)$/i.test(locale)) risultato = "contenuti/" + sorgente;
     else if (!locale && /\.(jpe?g|png|webp)(\?|$)/i.test(sorgente)) risultato = sorgente;
-    else risultato = "assets/condivisione.jpg";
+    else risultato = "assets/condivisione.jpg?v=2";
   }
   cache.set(chiave, risultato);
   return risultato;
@@ -242,11 +242,11 @@ ${data ? `<meta property="article:published_time" content="${escHtml(data)}">` :
 <meta name="twitter:title" content="${escHtml(titolo)}">
 <meta name="twitter:description" content="${escHtml(descrizione)}">
 <meta name="twitter:image" content="${escHtml(assoluto(immagine))}">
-<meta name="theme-color" content="#e7e1d4">
-<link rel="icon" href="${su}assets/icone/favicon-64.png" type="image/png">
+<meta name="theme-color" content="#f2ead8">
+<link rel="icon" href="${su}assets/icone/favicon-64.png?v=2" type="image/png">
 <meta http-equiv="refresh" content="0; url=${su}${hash}">
-<script>location.replace("${su}${hash}");</script>
-<style>body{font-family:Georgia,serif;background:#e7e1d4;color:#24211c;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px}a{color:#006f83}</style>
+<script>try{sessionStorage.setItem("fv-provenienza",document.referrer)}catch(e){}location.replace("${su}${hash}");</script>
+<style>body{font-family:Georgia,serif;background:#f2ead8;color:#1c1b19;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px}a{color:inherit}</style>
 </head>
 <body>
 <main>
@@ -289,7 +289,7 @@ async function pubblica(indice) {
     if (c.percorso) {
       const percorso = `c/${c.percorso}/`;
       scrivi(percorso, paginaCondivisione({ urlBase, percorso, hash: `#/c/${c.percorso}`, titolo: c.titolo,
-        descrizione: c.descrizione || descr, immagine: "assets/condivisione.jpg", sito, tipo: "website" }));
+        descrizione: c.descrizione || descr, immagine: "assets/condivisione.jpg?v=2", sito, tipo: "website" }));
       urls.push(percorso);
     }
     for (const f of c.fogli) await foglio(f, c.percorso);
@@ -314,12 +314,15 @@ async function pubblica(indice) {
   <meta property="og:title" content="${escHtml(sito.titolo || "Fogli Volanti")}">
   <meta property="og:description" content="${escHtml(descr)}">
   ${urlBase ? `<meta property="og:url" content="${escHtml(urlBase)}">` : ""}
-  <meta property="og:image" content="${escHtml((urlBase || "") + "assets/condivisione.jpg")}">
+  <meta property="og:image" content="${escHtml((urlBase || "") + "assets/condivisione.jpg?v=2")}">
   <meta name="twitter:card" content="summary_large_image">
   <!--/social-->`;
   html = html.replace(/<!--social-->[\s\S]*?<!--\/social-->/, meta);
   if (sito.titolo) html = html.replace(/<title>[^<]*<\/title>/, `<title>${escHtml(sito.titolo)}</title>`);
   if (descr) html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escHtml(descr)}">`);
+  // indirizzi nuovi per stile e codice a ogni pubblicazione: nessuno resta con la versione vecchia
+  const versione = indice.generato.replace(/\D/g, "").slice(0, 14);
+  html = html.replace(/(assets\/[\w.-]+\.(?:css|js))\?v=[\w-]+/g, `$1?v=${versione}`);
   fs.writeFileSync(home, html);
 
   // Sitemap e robots per i motori di ricerca
@@ -332,8 +335,7 @@ async function pubblica(indice) {
   // Versione del service worker: cambia a ogni pubblicazione, così le app installate si aggiornano
   const sw = path.join(RADICE, "sw.js");
   if (fs.existsSync(sw)) {
-    const v = indice.generato.replace(/\D/g, "").slice(0, 14);
-    fs.writeFileSync(sw, fs.readFileSync(sw, "utf8").replace(/const VERSIONE = "[^"]*";/, `const VERSIONE = "${v}";`));
+    fs.writeFileSync(sw, fs.readFileSync(sw, "utf8").replace(/const VERSIONE = "[^"]*";/, `const VERSIONE = "${versione}";`));
   }
   console.log(`✓ ${n} pagine di condivisione create${urlBase ? " per " + urlBase : ""}`);
 }
