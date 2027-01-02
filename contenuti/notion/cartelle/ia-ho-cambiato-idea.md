@@ -1,6 +1,6 @@
 ---
 titolo: IA: ho cambiato idea
-data: 2026-10-31
+data: 2026-12-31
 tag: [Editoriale]
 estratto: Ho studiato informatica, prima alle superiori e poi all'università. Eppure, se qualche tempo fa mi aveste chiesto cosa pensassi dell'IA, avrei risposto senza pensarci troppo: no, grazie.
 ---
