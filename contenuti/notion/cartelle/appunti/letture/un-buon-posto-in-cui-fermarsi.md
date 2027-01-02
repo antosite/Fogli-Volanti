@@ -5,7 +5,7 @@ tag: [libri]
 ---
 Da quando ho iniziato, ho letto più libri di quanto mi aspettassi, sfiorando la decina in un anno (so che per molti è pochissimo, ma per me è un passo avanti non da poco) e, tra questi, l’ultimo che ho concluso è **Un buon posto in cui fermarsi** di Matteo Bussola, regalatomi lo scorso Natale.
 
-![Matteo Bussola (sempre) una sicurezza](notion/immagini/445e92c2-0ff7b7546c.jpg "Matteo Bussola (sempre) una sicurezza")
+![Matteo Bussola (sempre) una sicurezza](notion/immagini/445e92c2-6c8cd02149.jpg "Matteo Bussola (sempre) una sicurezza")
 
 > Che la vita non è una montagna da scalare, un treno da non perdere, un obiettivo da centrare, ma è una piccola stanza da arredare con cura.
 

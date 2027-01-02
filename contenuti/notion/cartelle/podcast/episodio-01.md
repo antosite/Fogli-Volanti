@@ -3,7 +3,7 @@ titolo: Episodio 1 — Nostalgia di una vita non vissuta
 data: 2026-10-30
 tag: [podcast, episodio, libro, tecnologia, valore]
 estratto: Il primo episodio di Fogli Volanti, tutto parte da un libro di Matteo Bussola
-copertina: notion/immagini/445e92c2-aa87b5b042.png
+copertina: notion/immagini/445e92c2-40f85bb79f.png
 ---
 Un oggetto vissuto si porta dietro un pezzo di chi l’ha posseduto?  
 In questo primo episodio parto da un libro che mi è capitato al momento giusto: Il sole nelle pozzanghere di Matteo Bussola, la storia di un rigattiere, il signor Pi, che dà vita agli oggetti raccontandone le storie.  

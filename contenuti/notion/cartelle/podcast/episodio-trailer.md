@@ -2,7 +2,7 @@
 titolo: Episodio Trailer - Perché Fogli Volanti?
 data: 2026-10-27
 tag: [podcast, episodio, trailer, fogli volanti]
-copertina: notion/immagini/445e92c2-a4ed808c6b.png
+copertina: notion/immagini/445e92c2-3c2f4b99fb.png
 ---
 Questa è l'introduzione a Fogli Volanti, un video-podcast il cui nome rappresenta quello che ho in mente in questo periodo, pensieri e idee, tutte alla rinfusa ma che in qualche moodo hanno un collegamento.
 
